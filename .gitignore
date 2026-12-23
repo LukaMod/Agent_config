@@ -1,0 +1,21 @@
+# Keep live Codex/Fish state and locally rendered files out of Git.
+.codex/
+.config/
+config.toml
+*.config.toml
+models*.json
+auth*.json
+.env
+.env.*
+fish_variables
+*.rules
+sessions/
+archived_sessions/
+*.jsonl
+*.sqlite*
+*.log
+*.bak*
+*.before-*
+__pycache__/
+*.py[cod]
+.venv/

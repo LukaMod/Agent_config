@@ -1,0 +1,26 @@
+# Codex CLI · Windows + WSL2
+notify = ["/usr/bin/python3", "-I", "@CODEX_HOME@/notify-windows.py"]
+model = "gpt-6.3-astra"
+model_reasoning_effort = "persistent"
+plan_mode_reasoning_effort = "xhigh"
+web_search = "live"
+service_tier = "fast"
+approvals_reviewer = "auto_review"
+
+# 自定义窗口只影响客户端。install.py --stock-context 可恢复默认窗口。
+model_context_window = 1050000
+model_catalog_json = "@CODEX_HOME@/models-6.3-1m.json"
+model_auto_compact_token_limit = 900000
+
+[tui]
+# 完成通知交给 Windows，避免终端重复显示回复预览。
+notifications = ["approval-requested", "plan-mode-prompt", "async-question"]
+fullscreen_transcript = false
+status_line = ["model-with-reasoning", "current-dir", "thread-name", "weekly-limit", "fast-mode"]
+status_line_use_colors = true
+
+[notice]
+hide_rate_limit_model_nudge = true
+
+[features]
+tui_multi_backend = false

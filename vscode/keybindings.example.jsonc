@@ -1,0 +1,18 @@
+// 在 VS Code 运行「首选项: 打开键盘快捷方式(JSON)」，只将需要的对象加入已有数组。
+// 安装器不会修改 VS Code。Shift+Enter 正常时不需要第二条。
+[
+    {
+        // 工作机的 Ctrl+V 设置。将按键交给终端程序处理，影响所有集成终端。
+        "key": "ctrl+v",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u0016" },
+        "when": "terminalFocus"
+    },
+    {
+        // 备用方案，只在 VS Code 识别为 Codex 的终端中转发 Shift+Enter。
+        "key": "shift+enter",
+        "command": "workbench.action.terminal.sendSequence",
+        "args": { "text": "\u001b[13;2u" },
+        "when": "terminalFocus && terminalShellType == 'codex'"
+    }
+]
